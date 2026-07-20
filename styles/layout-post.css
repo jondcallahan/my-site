@@ -6,6 +6,55 @@ h2 {
   font-size: var(--font-size-4);
 }
 
+.text-block img,
+.text-block video,
+.text-block iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.text-block blockquote {
+  max-width: 60ch;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--text);
+  background: color-mix(in srgb, var(--grid) 45%, transparent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+}
+
+.text-block blockquote p {
+  margin: 0;
+  font-size: inherit;
+}
+
+.text-block table {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 0 2rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.text-block th,
+.text-block td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--grid);
+  text-align: left;
+  vertical-align: top;
+}
+
+.text-block th {
+  background: var(--text);
+  color: var(--bg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Ensure blog post content doesn't cause horizontal scroll */
 @media (max-width: 900px) {
   /* Prevent any element from being wider than the viewport */
@@ -18,14 +67,6 @@ h2 {
   .text-block * {
     max-width: 100%;
     box-sizing: border-box;
-  }
-  
-  /* Ensure images and other media don't overflow */
-  .text-block img,
-  .text-block video,
-  .text-block iframe {
-    max-width: 100%;
-    height: auto;
   }
   
   /* Ensure links and inline code don't cause overflow */
@@ -41,5 +82,10 @@ h2 {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
+  }
+
+  .text-block th,
+  .text-block td {
+    white-space: nowrap;
   }
 }
