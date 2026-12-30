@@ -1,6 +1,6 @@
 .text-block h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 2rem; }
 .text-block h2 { font-size: 1.45rem; line-height: 1.25; margin: 2rem 0 1rem; }
-time, .post-footer { font: .83rem/1.5 var(--mono); }
+.post-footer { font-size: .875rem; }
 .post-footer {
   margin-top: 4rem;
   padding-top: 1rem;
@@ -22,7 +22,6 @@ time, .post-footer { font: .83rem/1.5 var(--mono); }
   padding: 1rem 1.25rem;
   border-left: 4px solid var(--text);
   background: color-mix(in srgb, var(--grid) 45%, transparent);
-  font-family: 'JetBrains Mono', monospace;
   font-size: 0.9rem;
 }
 
@@ -50,7 +49,6 @@ time, .post-footer { font: .83rem/1.5 var(--mono); }
 .text-block th {
   background: var(--text);
   color: var(--bg);
-  font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.04em;

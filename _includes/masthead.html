@@ -1,14 +1,23 @@
-<header class="masthead">
-  <a class="mark" href="/" aria-label="Jon Callahan home">
-    <svg aria-hidden="true" viewBox="0 0 54 22" width="54" height="22">
-      <path fill="none" stroke="currentColor" stroke-width="4" d="M4 2h7v13.5a4.5 4.5 0 0 1-9 0V13M52 8V6a4 4 0 0 0-8 0v10a4 4 0 0 0 8 0v-2"/>
-      <path fill="var(--orange)" d="M17 3h21v16H17z"/>
-    </svg>
-  </a>
-  <nav aria-label="Main">
-    <a href="/#bio">Biography</a>
-    <a href="/#work">Work</a>
-    <a href="/blog/">Writing</a>
+<header class="sidebar">
+  <div class="identity">
+    <picture>
+      <source type="image/avif" srcset="/images/headshot_bw.avif" />
+      <source type="image/webp" srcset="/images/headshot_bw.webp" />
+      <img src="/images/headshot_bw.jpg" alt="Jon Callahan" class="avatar" width="144" height="144" />
+    </picture>
+    <div>
+      {% if page.url == "/" %}
+      <h1 class="name">Jon<br>Callahan</h1>
+      {% else %}
+      <a class="name" href="/" aria-label="Jon Callahan home">Jon<br>Callahan</a>
+      {% endif %}
+      <p>Full-stack AI engineer at Intuit<br>Chicago, IL</p>
+    </div>
+  </div>
+  <nav aria-label="Contact and social links">
+    <a href="https://github.com/jondcallahan" target="_blank" rel="noopener noreferrer">GitHub{% include "arrow.html" %}</a>
+    <a href="https://x.com/joncallahan" target="_blank" rel="noopener noreferrer">X{% include "arrow.html" %}</a>
+    <a href="mailto:j@joncallahan.com">Email{% include "arrow.html" %}</a>
+    <a href="https://www.linkedin.com/in/jondcallahan/" target="_blank" rel="noopener noreferrer">LinkedIn{% include "arrow.html" %}</a>
   </nav>
-  <a class="email" href="mailto:j@joncallahan.com">Email me{% include "arrow.html" %}</a>
 </header>

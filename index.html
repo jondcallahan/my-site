@@ -18,23 +18,6 @@
   <div class="layout-grid">
     {% include "masthead.html" %}
     <main>
-      <div class="hero">
-        <div class="intro">
-          <h1>Jon<br>Callahan</h1>
-          <p>Full-stack AI engineer at Intuit<br>Chicago, IL</p>
-          <nav aria-label="Social links">
-            <a href="https://github.com/jondcallahan" target="_blank" rel="noopener noreferrer">GITHUB{% include "arrow.html" %}</a>
-            <a href="https://x.com/joncallahan" target="_blank" rel="noopener noreferrer">X{% include "arrow.html" %}</a>
-            <a href="https://www.linkedin.com/in/jondcallahan/" target="_blank" rel="noopener noreferrer">LINKEDIN{% include "arrow.html" %}</a>
-          </nav>
-        </div>
-        <picture>
-          <source type="image/avif" srcset="images/headshot_bw.avif" />
-          <source type="image/webp" srcset="images/headshot_bw.webp" />
-          <img src="images/headshot_bw.jpg" alt="Jon Callahan" class="avatar" fetchpriority="high" />
-        </picture>
-      </div>
-
       <section id="bio">
         <div class="section-header">
           <h2>BIOGRAPHY</h2>
@@ -207,7 +190,7 @@
 
       <section id="articles">
         <div class="section-header">
-          <h2>ARTICLES</h2>
+          <h2><a href="/blog/">ARTICLES</a></h2>
         </div>
 
         {% include "article-list.html", heading: "h3" %}
