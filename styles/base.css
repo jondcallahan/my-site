@@ -132,7 +132,7 @@ a:hover, .section-id { color: var(--accent); }
 }
 .hero { display: grid; grid-template-columns: 60% 36%; justify-content: space-between; margin-bottom: 5rem; }
 .intro { display: flex; flex-direction: column; justify-content: center; }
-h1, .section-header h2, .project-main :is(h2, h3) {
+h1, .project-main :is(h2, h3) {
   font-family: var(--display);
   text-transform: uppercase;
   margin: 0;
@@ -141,7 +141,7 @@ h1, .section-header h2, .project-main :is(h2, h3) {
   line-height: 1;
 }
 .hero h1 { font-size: min(11.7vw, 175px); line-height: .89; letter-spacing: -.035em; }
-.hero h1::after, .section-header :is(h1, h2)::after { content: '.'; color: var(--accent); }
+.hero h1::after, .section-header h1::after { content: '.'; color: var(--accent); }
 .avatar { display: block; width: 100%; height: 100%; object-fit: cover; }
 .intro p { font-size: clamp(1.2rem, 2vw, 2rem); line-height: 1.25; margin: 2rem 0; }
 .intro nav, .project-meta, .action-link, .section-id {
@@ -150,15 +150,23 @@ h1, .section-header h2, .project-main :is(h2, h3) {
 .intro nav { gap: 1.6rem; }
 .masthead nav a, .intro nav a { padding-block: .6rem; }
 .section-header { border-top: 1px solid var(--grid); padding: 2rem 0; gap: 1rem; }
-.section-header :is(h1, h2) { font-size: clamp(2rem, 4vw, 4rem); }
+.section-header h1 { font-size: clamp(2rem, 4vw, 4rem); }
+.section-header:has(h2) { padding-block: 1.25rem; }
+.section-header h2 {
+  margin: 0;
+  color: var(--text-dim);
+  font: .875rem/1.5 var(--mono);
+  letter-spacing: .08em;
+}
 #bio, .project-row { display: grid; grid-template-columns: 36% 1fr; gap: 4%; border-top: 1px solid var(--grid); padding: 2.25rem 0; }
-#bio .section-header { border: none; padding: 0; align-self: start; }
+#bio .section-header { border: none; padding: 0; align-self: baseline; }
+#bio .text-block { margin: 0; align-self: baseline; }
 .text-block { max-width: 65ch; margin: auto; overflow-wrap: anywhere; }
 .text-block p { margin: 0 0 1.25em; }
 .text-block a, .action-link { text-decoration-color: var(--accent); }
 .project-meta { display: flex; gap: 1.5rem; color: var(--text-dim); }
 .project-year { color: var(--accent); }
-.project-main :is(h2, h3) { font-size: clamp(1.6rem, 3vw, 3rem); }
+.project-main :is(h2, h3) { font-size: clamp(1.25rem, 2.25vw, 2.25rem); }
 .project-main p { margin: 1rem 0 .5rem; color: var(--text-dim); }
 .action-link { display: inline-block; margin: .75rem 1rem 0 0; }
 
