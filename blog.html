@@ -3,7 +3,10 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="description" content="Jon Callahan’s articles on building software, working with AI, and solving problems in React." />
+  {% assign socialTitle = "Blog | Jon Callahan" %}
+  {% assign description = "Jon Callahan’s articles on building software, working with AI, and solving problems in React." %}
+  <meta name="description" content="{{ description | escape }}" />
+  {% include "social.html" %}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Blog | Jon Callahan</title>
