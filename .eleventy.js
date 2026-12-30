@@ -1,6 +1,8 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("isProduction", process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production");
   eleventyConfig.addFilter("isoDate", date => date.toISOString().slice(0, 10));
+  // DOM patching can leave stale CSS when templates and styles change together.
+  eleventyConfig.setServerOptions({ domDiff: false });
   eleventyConfig.addWatchTarget("./styles");
   eleventyConfig.addPassthroughCopy({
     public: ".",
@@ -28,6 +30,5 @@ module.exports = function (eleventyConfig) {
       input: ".",
       output: "dist",
     },
-    passthroughFileCopy: true,
   };
 };
