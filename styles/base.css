@@ -125,11 +125,20 @@ a:hover, .section-id { color: var(--accent); }
 .avatar { display: block; width: 9rem; height: auto; margin-bottom: 1.75rem; }
 .name {
   display: block;
-  font: 550 clamp(2.85rem, 4.1vw, 3.65rem)/.93 var(--display);
+  font: 730 clamp(2.85rem, 4.1vw, 3.65rem)/.95 var(--display);
+  font-variation-settings: "wdth" 96, "RNDS" 42, "HAND" 25, "XBAR" -38;
   text-transform: uppercase;
-  letter-spacing: -.035em;
+  letter-spacing: -.025em;
 }
-.name::after, .section-header h1::after { content: '.'; color: var(--accent); }
+.name::after {
+  content: "";
+  display: inline-block;
+  width: .13em;
+  height: .13em;
+  margin-left: .06em;
+  background: var(--accent);
+}
+.section-header h1::after { content: '.'; color: var(--accent); }
 .identity p { margin: 1.25rem 0 0; font-size: 1rem; line-height: 1.5; }
 .sidebar a, .section-header a { text-decoration: none; }
 .sidebar nav a {
@@ -154,6 +163,7 @@ a:hover, .section-id { color: var(--accent); }
 }
 h1, .section-header h2, .project-main :is(h2, h3) {
   font-family: var(--display);
+  font-variation-settings: "RNDS" 44, "HAND" 10, "XBAR" -18;
   text-transform: uppercase;
   margin: 0;
   text-wrap: balance;
