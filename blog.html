@@ -2,61 +2,27 @@
 <html lang="en">
 
 <head>
+  <meta charset="utf-8" />
+  <meta name="description" content="Jon Callahan’s articles on building software, working with AI, and solving problems in React." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Blog | Jon Callahan</title>
 
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="preload" href="/styles/files/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/styles/files/switzer-variable-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/styles/files/WaltzWorks-Display.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles/base.css" />
 </head>
 
 <body>
   <div class="layout-grid">
-    <!-- SIDEBAR -->
-    <header class="sidebar">
-      <div class="identity-top">
-        <a href="/" style="text-decoration: none; border: none;">
-          <picture>
-            <source type="image/avif" srcset="/images/headshot_bw.avif" />
-            <source type="image/webp" srcset="/images/headshot_bw.webp" />
-            <img src="/images/headshot_bw.jpg" alt="Jon Callahan" class="avatar" />
-          </picture>
-        </a>
-
-        <div class="identity-info">
-          <h1><a href="/" style="text-decoration: none; color: inherit; border: none;">JON CALLAHAN</a></h1>
-          <div class="meta-block">
-            <span class="meta-row"><span class="label">ROLE:</span> FULL-STACK AI ENGINEER</span>
-            <span class="meta-row"><span class="label">LOC:</span> CHICAGO, IL</span>
-            <span class="meta-row"><span class="label">ORG:</span> INTUIT</span>
-          </div>
-        </div>
-      </div>
-
-      <nav class="sidebar-links">
-        <a href="/" class="internal-link">
-          <span class="link-label">HOME</span>
-          <span class="link-arrow"><-< /span>
-        </a>
-        <a href="https://github.com/jondcallahan" target="_blank" rel="noopener noreferrer">
-          <span class="link-label">GITHUB</span>
-          <span class="link-arrow">-></span>
-        </a>
-        <a href="https://x.com/joncallahan" target="_blank" rel="noopener noreferrer">
-          <span class="link-label">X</span>
-          <span class="link-arrow">-></span>
-        </a>
-      </nav>
-    </header>
-
-    <!-- CONTENT -->
+    {% include "masthead.html" %}
     <main class="content">
+
       <section class="content-section">
         <div class="section-header">
           <span class="section-id">ARCHIVE</span>
-          <h2>ALL WRITING</h2>
+          <h1>ALL WRITING</h1>
         </div>
 
         <div class="project-feed">
@@ -67,9 +33,9 @@
               <span class="project-type">ARTICLE</span>
             </div>
             <div class="project-main">
-              <h3 style="margin-bottom: 0.5rem">{{ post.data.title }}</h3>
+              <h2 style="margin-bottom: 0.5rem">{{ post.data.title }}</h2>
               <p style="margin-bottom: 1rem">{{ post.data.description }}</p>
-              <a href="{{ post.url }}" class="action-link">READ ARTICLE -></a>
+              <a href="{{ post.url }}" class="action-link">READ ARTICLE{% include "arrow.html" %}</a>
             </div>
           </article>
           {%- endfor -%}

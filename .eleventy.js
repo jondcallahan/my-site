@@ -1,4 +1,5 @@
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addGlobalData("isProduction", process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production");
   eleventyConfig.addWatchTarget("./styles");
   eleventyConfig.addPassthroughCopy({
     public: ".",
@@ -18,7 +19,7 @@ module.exports = function (eleventyConfig) {
   });
 
   md.use(markdownItShiki, {
-    theme: "vitesse-black",
+    theme: "github-dark",
   });
 
   eleventyConfig.setLibrary("md", md);

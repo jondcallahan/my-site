@@ -4,67 +4,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jon Callahan is a full-stack AI engineer at Intuit in Chicago. Explore his software projects and writing on AI and web development." />
   <title>Jon Callahan</title>
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="preload" href="/styles/files/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/styles/files/switzer-variable-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/styles/files/WaltzWorks-Display.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles/base.css" />
-  <!-- Analytics -->
-  <script data-goatcounter="https://joncallahan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {% if isProduction %}
+  <script data-goatcounter="https://joncallahan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  {% endif %}
 </head>
 
 <body>
   <div class="layout-grid">
-    <!-- SIDEBAR: IDENTITY -->
-    <header class="sidebar">
-      <div class="identity-top">
+    {% include "masthead.html" %}
+    <main class="content">
+      <div class="hero">
+        <div class="intro">
+          <h1>Jon<br>Callahan</h1>
+          <p>Full-stack AI engineer at Intuit<br>Chicago, IL</p>
+          <nav aria-label="Social links">
+            <a href="https://github.com/jondcallahan" target="_blank" rel="noopener noreferrer">GITHUB{% include "arrow.html" %}</a>
+            <a href="https://x.com/joncallahan" target="_blank" rel="noopener noreferrer">X{% include "arrow.html" %}</a>
+            <a href="https://www.linkedin.com/in/jondcallahan/" target="_blank" rel="noopener noreferrer">LINKEDIN{% include "arrow.html" %}</a>
+          </nav>
+        </div>
         <picture>
           <source type="image/avif" srcset="images/headshot_bw.avif" />
           <source type="image/webp" srcset="images/headshot_bw.webp" />
-          <img src="images/headshot_bw.jpg" alt="Jon Callahan" class="avatar" />
+          <img src="images/headshot_bw.jpg" alt="Jon Callahan" class="avatar" fetchpriority="high" />
         </picture>
-
-        <div class="identity-info">
-          <h1>JON CALLAHAN</h1>
-          <div class="meta-block">
-            <span class="meta-row"><span class="label">ROLE:</span> FULL-STACK AI ENGINEER</span>
-            <span class="meta-row"><span class="label">LOC:</span> CHICAGO, IL</span>
-            <span class="meta-row"><span class="label">ORG:</span> INTUIT</span>
-          </div>
-        </div>
       </div>
-
-      <nav class="sidebar-links">
-        <a href="https://github.com/jondcallahan" target="_blank" rel="noopener noreferrer">
-          <span class="link-label">GITHUB</span>
-          <span class="link-arrow">-></span>
-        </a>
-        <a href="https://x.com/joncallahan" target="_blank" rel="noopener noreferrer">
-          <span class="link-label">X</span>
-          <span class="link-arrow">-></span>
-        </a>
-        <a href="mailto:j@joncallahan.com">
-          <span class="link-label">EMAIL</span>
-          <span class="link-arrow">-></span>
-        </a>
-        <a href="https://www.linkedin.com/in/jondcallahan/" target="_blank" rel="noopener noreferrer">
-          <span class="link-label">LINKEDIN</span>
-          <span class="link-arrow">-></span>
-        </a>
-      </nav>
-    </header>
-
-    <!-- CONTENT: FEED -->
-    <main class="content">
 
       <!-- SECTION 01: BIO -->
       <section id="bio" class="content-section">
         <div class="section-header">
-          <span class="section-id">01</span>
           <h2>BIOGRAPHY</h2>
         </div>
         <div class="section-body text-block">
@@ -95,7 +73,6 @@
       <!-- SECTION 02: WORK -->
       <section id="work" class="content-section">
         <div class="section-header">
-          <span class="section-id">02</span>
           <h2>SELECTED WORK</h2>
         </div>
 
@@ -113,8 +90,8 @@
                 XState state machines manage workout flows, rest timers, and rep counting.
               </p>
               <div class="action-group">
-                <a href="https://pyramidpush.com" class="action-link">LAUNCH WEB -></a>
-                <a href="https://apps.apple.com/app/pyramid-push/id6757277465" class="action-link">APP STORE -></a>
+                <a href="https://pyramidpush.com" class="action-link">LAUNCH WEB{% include "arrow.html" %}</a>
+                <a href="https://apps.apple.com/app/pyramid-push/id6757277465" class="action-link">APP STORE{% include "arrow.html" %}</a>
               </div>
             </div>
           </article>
@@ -131,7 +108,7 @@
                 Geolocation-aware UV exposure calculator. Fetches real-time UV index data
                 and interpolates minute-by-minute burn risk based on Fitzpatrick skin type.
               </p>
-              <a href="https://sunburntimer.com" class="action-link">LAUNCH APPLET -></a>
+              <a href="https://sunburntimer.com" class="action-link">LAUNCH APPLET{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -148,7 +125,7 @@
                 Claude-powered document parsing auto-categorizes receipts against HSA-eligible expenses.
                 React, PostgreSQL, Stripe.
               </p>
-              <a href="https://hsabase.com" class="action-link">LAUNCH WEB -></a>
+              <a href="https://hsabase.com" class="action-link">LAUNCH WEB{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -164,7 +141,7 @@
                 Completed my first Ironman triathlon (140.6 miles) in Madison, WI.
                 Cold, rainy, and windy—finished with a smile.
               </p>
-              <a href="images/ironman_wi_2022.jpg" class="action-link" target="_blank">VIEW PHOTO -></a>
+              <a href="images/ironman_wi_2022.jpg" class="action-link" target="_blank">VIEW PHOTO{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -180,7 +157,7 @@
                 Custom HN frontend with Redis caching layer. Auto-generates OG images
                 from meta tags or dynamic SVG fallbacks. Twitter card previews.
               </p>
-              <a href="https://hn.joncallahan.com" class="action-link">VIEW DEPLOYMENT -></a>
+              <a href="https://hn.joncallahan.com" class="action-link">VIEW DEPLOYMENT{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -196,7 +173,7 @@
                 Auth starter kit for Remix. Short-lived JWTs + persistent sessions in Postgres.
                 TOTP 2FA, device management, email verification flows.
               </p>
-              <a href="https://github.com/jondcallahan/remix-auth" class="action-link">VIEW SOURCE -></a>
+              <a href="https://github.com/jondcallahan/remix-auth" class="action-link">VIEW SOURCE{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -212,7 +189,7 @@
                 Journaling via email. Next.js + Firebase with Stripe subscriptions.
                 Inbound email parsing triggers cloud functions to store and tag entries.
               </p>
-              <a href="https://mymomentjournal.com" class="action-link">VISIT SITE -></a>
+              <a href="https://mymomentjournal.com" class="action-link">VISIT SITE{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -228,7 +205,7 @@
                 Camping gear rental platform. Custom ecommerce engine built with Sails.js
                 and Express (Node.js). My first full-stack deployment.
               </p>
-              <a href="https://bivy.io" class="action-link">ARCHIVED -></a>
+              <a href="https://bivy.io" class="action-link">ARCHIVED{% include "arrow.html" %}</a>
             </div>
           </article>
 
@@ -238,7 +215,6 @@
       <!-- SECTION 03: ARTICLES -->
       <section id="articles" class="content-section">
         <div class="section-header">
-          <span class="section-id">03</span>
           <h2>ARTICLES</h2>
         </div>
 
@@ -255,7 +231,7 @@
               <p>
                 {{ post.data.description }}
               </p>
-              <a href="{{ post.url }}" class="action-link">READ ARTICLE -></a>
+              <a href="{{ post.url }}" class="action-link">READ ARTICLE{% include "arrow.html" %}</a>
             </div>
           </article>
           {%- endfor -%}

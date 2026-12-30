@@ -89,3 +89,8 @@ h2 {
     white-space: nowrap;
   }
 }
+
+/* Raise the contrast of GitHub Dark comments on the code background. */
+pre.shiki span[style*="#6A737D"] {
+  color: #a6b1bc !important;
+}
