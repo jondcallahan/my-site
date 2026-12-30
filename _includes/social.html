@@ -1,0 +1,16 @@
+  <meta property="og:site_name" content="Jon Callahan" />
+  <meta property="og:type" content="{% if title %}article{% else %}website{% endif %}" />
+  <meta property="og:url" content="https://joncallahan.com{{ page.url }}" />
+  <meta property="og:title" content="{{ socialTitle | escape }}" />
+  <meta property="og:description" content="{{ description | escape }}" />
+  <meta property="og:image" content="https://joncallahan.com/images/jon-callahan.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jon Callahan, full-stack AI engineer at Intuit in Chicago" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {% if page.url == "/" %}
+  <meta property="og:video" content="https://joncallahan.com/images/jon-callahan.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta property="og:video:width" content="1200" />
+  <meta property="og:video:height" content="630" />
+  {% endif %}

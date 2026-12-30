@@ -1,0 +1,13 @@
+{% for post in collections.post reversed %}
+  <article class="project-row">
+    <div class="project-meta">
+      <span class="project-year">{{ post.date | isoDate | slice: 0, 4 }}</span>
+      <span>{{ post.data.category | escape }}</span>
+    </div>
+    <div class="project-main">
+      <{{ heading }}>{{ post.data.title | escape }}</{{ heading }}>
+      <p>{{ post.data.description | escape }}</p>
+      <a href="{{ post.url }}" class="action-link" aria-label="Read article: {{ post.data.title | escape }}">READ ARTICLE{% include "arrow.html" %}</a>
+    </div>
+  </article>
+{% endfor %}

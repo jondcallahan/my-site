@@ -1,13 +1,13 @@
 {
   "engines": {
-    "node": ">=24"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy": "^3.2.0",
     "sqip-cli": "^1.0.0-alpha.43"
   },
   "dependencies": {

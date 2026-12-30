@@ -43,7 +43,7 @@ Visit the URL from Deno Deploy and you will see:
 
 ![browser showing deno deploy](/images/posts/ai-txns/browser.png "browser showing deno deploy")
 
-Now that your webhook is online you can add the URL to Postmark. I set up a route `/inbound-email`  for my function so that I could continue serving Hello World text when visiting the main url. In the example above [https://low-bee-69.deno.dev](https://low-bee-69.deno.dev) makes the webhook url `https://low-bee-69.deno.dev/inbound-email` .
+Now that your webhook is online you can add the URL to Postmark. I set up a route `/inbound-email`  for my function so that I could continue serving Hello World text when visiting the main url. For the [example Deno deployment](https://low-bee-69.deno.dev), the webhook URL is `https://low-bee-69.deno.dev/inbound-email`.
 
 ## Pre-processing the email
 Since OpenAI models including ChatGPT charge by the token (roughly every syllable of text you send it) it's important to strip out any unneeded text before sending it over. For the Chase alerts, there is a lot of extra markup and text. I landed on converting the HTML to text after removing all elements with `display: none` and then removing even more text that's specific to the Chase alerts. That's it. We now have a string like
@@ -115,7 +115,7 @@ await fetch(
 ```
 
 ## Watching the magic ✨ happen
-I was so excited to launch this and see it working! After swiping my credit card I'd eagerly open the Airtable app on my phone and in less than a minute see the new row with all this helpful information added. Instead of opening the app every time, I now use a wonderful little service [https://ntfy.sh](https://ntfy.sh) to send myself a push notification with the same data. It can't be used to sort, filter, and analyze my transaction data but I get to see this amazing little bot work its  magic. I am in awe of how accessible and powerful this state of the art AI model is.
+I was so excited to launch this and see it working! After swiping my credit card I'd eagerly open the Airtable app on my phone and in less than a minute see the new row with all this helpful information added. Instead of opening the app every time, I now use a wonderful little service [ntfy](https://ntfy.sh) to send myself a push notification with the same data. It can't be used to sort, filter, and analyze my transaction data but I get to see this amazing little bot work its  magic. I am in awe of how accessible and powerful this state of the art AI model is.
 
 ## Lessons learned
 This AI is extremely powerful but not perfect. The first weekend I had it online I shipped a bug that caused the transaction data to not actually be sent after the prompt. The AI still happily gave me back JSON in the format I requested but it was for a completely made up transaction to Starbucks. I had never been to Starbucks. In the AI world this is known as hallucination. It’s a known problem with some tricks to reduce its likelihood but it still happens.

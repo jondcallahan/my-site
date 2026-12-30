@@ -1,12 +1,14 @@
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addGlobalData("isProduction", process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production");
+  eleventyConfig.addFilter("isoDate", date => date.toISOString().slice(0, 10));
+  // DOM patching can leave stale CSS when templates and styles change together.
+  eleventyConfig.setServerOptions({ domDiff: false });
   eleventyConfig.addWatchTarget("./styles");
   eleventyConfig.addPassthroughCopy({
     public: ".",
     styles: "styles",
-    "node_modules/@fontsource/mona-sans/files": "styles/files",
-    "node_modules/@fontsource/jetbrains-mono/files": "styles/files",
+    "node_modules/@fontsource/jetbrains-mono/files/*-400-normal.woff2": "styles/files",
   });
-
 
   const markdownIt = require("markdown-it");
   const markdownItShiki = require("markdown-it-shiki").default;
@@ -18,7 +20,7 @@ module.exports = function (eleventyConfig) {
   });
 
   md.use(markdownItShiki, {
-    theme: "vitesse-black",
+    theme: "github-dark",
   });
 
   eleventyConfig.setLibrary("md", md);
@@ -28,6 +30,5 @@ module.exports = function (eleventyConfig) {
       input: ".",
       output: "dist",
     },
-    passthroughFileCopy: true,
   };
 };

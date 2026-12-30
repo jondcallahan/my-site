@@ -1,9 +1,19 @@
-:root {
-  /* Override the background color of inline code blocks */
-  --surface-2: var(--body-border-color);
+.text-block h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 2rem; }
+.text-block h2 {
+  font-family: var(--display);
+  font-variation-settings: "wdth" 98, "RNDS" 44, "HAND" 10, "XBAR" -18;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  margin: 2rem 0 1rem;
 }
-h2 {
-  font-size: var(--font-size-4);
+.post-footer {
+  font-size: .875rem;
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--grid);
+  color: var(--text-dim);
 }
 
 .text-block img,
@@ -20,7 +30,6 @@ h2 {
   padding: 1rem 1.25rem;
   border-left: 4px solid var(--text);
   background: color-mix(in srgb, var(--grid) 45%, transparent);
-  font-family: 'JetBrains Mono', monospace;
   font-size: 0.9rem;
 }
 
@@ -48,44 +57,41 @@ h2 {
 .text-block th {
   background: var(--text);
   color: var(--bg);
-  font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-/* Ensure blog post content doesn't cause horizontal scroll */
 @media (max-width: 900px) {
-  /* Prevent any element from being wider than the viewport */
-  .text-block {
-    max-width: 100%;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-  }
-  
-  .text-block * {
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  
-  /* Ensure links and inline code don't cause overflow */
-  .text-block a,
-  .text-block code {
-    word-break: break-word;
-    overflow-wrap: break-word;
-  }
-  
-  /* Fix any potential overflow from tables */
-  .text-block table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    max-width: 100%;
-  }
+  .text-block table { display: block; overflow-x: auto; }
+  .text-block th, .text-block td { white-space: nowrap; }
+}
 
-  .text-block th,
-  .text-block td {
-    white-space: nowrap;
-  }
+/* Code Blocks */
+pre.shiki {
+  padding: clamp(.875rem, 3vw, 1.5rem);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border: 1px solid var(--grid);
+  margin: 2rem 0;
+  white-space: pre;
+}
+
+pre.shiki code { background: transparent; padding: 0; font-size: inherit; }
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  background: rgba(128, 128, 128, 0.1);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+/* Raise the contrast of GitHub Dark comments on the code background. */
+pre.shiki span[style*="#6A737D"] {
+  color: #a6b1bc !important;
 }

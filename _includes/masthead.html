@@ -1,0 +1,23 @@
+<header class="sidebar">
+  <div class="identity">
+    <picture>
+      <source type="image/avif" srcset="/images/headshot_bw.avif" />
+      <source type="image/webp" srcset="/images/headshot_bw.webp" />
+      <img src="/images/headshot_bw.jpg" alt="Jon Callahan" class="avatar" width="144" height="144" />
+    </picture>
+    <div>
+      {% if page.url == "/" %}
+      <h1 class="name">Jon<br>Callahan</h1>
+      {% else %}
+      <a class="name" href="/" aria-label="Jon Callahan home">Jon<br>Callahan</a>
+      {% endif %}
+      <p>Full-stack AI engineer at Intuit<br>Chicago, IL</p>
+    </div>
+  </div>
+  <nav aria-label="Contact and social links">
+    <a href="https://github.com/jondcallahan" target="_blank" rel="noopener noreferrer">GitHub{% include "arrow.html" %}</a>
+    <a href="https://x.com/joncallahan" target="_blank" rel="noopener noreferrer">X{% include "arrow.html" %}</a>
+    <a href="mailto:j@joncallahan.com">Email{% include "arrow.html" %}</a>
+    <a href="https://www.linkedin.com/in/jondcallahan/" target="_blank" rel="noopener noreferrer">LinkedIn{% include "arrow.html" %}</a>
+  </nav>
+</header>
