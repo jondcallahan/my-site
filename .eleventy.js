@@ -1,13 +1,12 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("isProduction", process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production");
+  eleventyConfig.addFilter("isoDate", date => date.toISOString().slice(0, 10));
   eleventyConfig.addWatchTarget("./styles");
   eleventyConfig.addPassthroughCopy({
     public: ".",
     styles: "styles",
-    "node_modules/@fontsource/mona-sans/files": "styles/files",
-    "node_modules/@fontsource/jetbrains-mono/files": "styles/files",
+    "node_modules/@fontsource/jetbrains-mono/files/*-400-normal.woff2": "styles/files",
   });
-
 
   const markdownIt = require("markdown-it");
   const markdownItShiki = require("markdown-it-shiki").default;

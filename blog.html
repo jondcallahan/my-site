@@ -2,47 +2,23 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
   {% assign socialTitle = "Blog | Jon Callahan" %}
   {% assign description = "Jon Callahan’s articles on building software, working with AI, and solving problems in React." %}
-  <meta name="description" content="{{ description | escape }}" />
-  {% include "social.html" %}
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Blog | Jon Callahan</title>
-
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-  <link rel="preload" href="/styles/files/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/styles/files/WaltzWorks-Display.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles/base.css" />
+  {% include "head.html" %}
 </head>
 
 <body>
   <div class="layout-grid">
     {% include "masthead.html" %}
-    <main class="content">
+    <main>
 
-      <section class="content-section">
+      <section>
         <div class="section-header">
           <span class="section-id">ARCHIVE</span>
           <h1>ALL WRITING</h1>
         </div>
 
-        <div class="project-feed">
-          {%- for post in collections.post reversed -%}
-          <article class="project-row">
-            <div class="project-meta">
-              <span class="project-year">{{ post.date | date: "%Y" }}</span>
-              <span class="project-type">ARTICLE</span>
-            </div>
-            <div class="project-main">
-              <h2 style="margin-bottom: 0.5rem">{{ post.data.title }}</h2>
-              <p style="margin-bottom: 1rem">{{ post.data.description }}</p>
-              <a href="{{ post.url }}" class="action-link">READ ARTICLE{% include "arrow.html" %}</a>
-            </div>
-          </article>
-          {%- endfor -%}
-        </div>
+        {% include "article-list.html", heading: "h2" %}
       </section>
     </main>
   </div>

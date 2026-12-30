@@ -2,22 +2,11 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% assign socialTitle = title %}
-  <meta name="description" content="{{ description | escape }}" />
-  {% include "social.html" %}
+  {% include "head.html" %}
   <meta name="author" content="Jon Callahan" />
-  <meta name="publish_date" property="og:publish_date" content="{{page.date}}" />
-
-  <title>{{title}} | Jon Callahan</title>
-
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-  <link rel="preload" href="/styles/files/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/styles/files/WaltzWorks-Display.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../styles/base.css" />
-  <link rel="stylesheet" href="../../styles/layout-post.css" />
-
+  <meta property="article:published_time" content="{{ page.date | isoDate }}" />
+  <link rel="stylesheet" href="/styles/layout-post.css" />
   {% if isProduction %}
   <script data-goatcounter="https://joncallahan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   {% endif %}
@@ -26,23 +15,21 @@
 <body>
   <div class="layout-grid">
     {% include "masthead.html" %}
-    <main class="content">
+    <main>
 
-      <article class="content-section">
+      <article>
         <div class="section-header">
           <span class="section-id">ARTICLE</span>
-          <time style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;">{{ page.date | date: "%Y.%m.%d"
-            }}</time>
+          <time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate | replace: "-", "." }}</time>
         </div>
 
-        <div class="section-body text-block">
-          <h1>{{title}}</h1>
+        <div class="text-block">
+          <h1>{{ title | escape }}</h1>
           {{content}}
 
-          <hr style="margin-top: 4rem; border: none; border-top: 1px solid var(--grid);" />
-          <p style="font-family: 'JetBrains Mono'; font-size: 0.8rem; color: var(--text-dim);">
-            <a href="/">Index</a> / <a href="/blog">All Posts</a>
-          </p>
+          <footer class="post-footer">
+            <a href="/">Index</a> / <a href="/blog/">All Posts</a>
+          </footer>
         </div>
       </article>
     </main>

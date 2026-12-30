@@ -2,17 +2,9 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% assign socialTitle = "Jon Callahan" %}
   {% assign description = "Jon Callahan is a full-stack AI engineer at Intuit in Chicago. Explore his software projects and writing on AI and web development." %}
-  <meta name="description" content="{{ description | escape }}" />
-  {% include "social.html" %}
-  <title>Jon Callahan</title>
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-  <link rel="preload" href="/styles/files/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/styles/files/WaltzWorks-Display.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./styles/base.css" />
+  {% include "head.html" %}
   {% if isProduction %}
   <script data-goatcounter="https://joncallahan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>
@@ -25,7 +17,7 @@
 <body>
   <div class="layout-grid">
     {% include "masthead.html" %}
-    <main class="content">
+    <main>
       <div class="hero">
         <div class="intro">
           <h1>Jon<br>Callahan</h1>
@@ -43,12 +35,11 @@
         </picture>
       </div>
 
-      <!-- SECTION 01: BIO -->
-      <section id="bio" class="content-section">
+      <section id="bio">
         <div class="section-header">
           <h2>BIOGRAPHY</h2>
         </div>
-        <div class="section-body text-block">
+        <div class="text-block">
           <p>
             After an early interest in investing, I received degrees in Finance
             and Entrepreneurship from Indiana University's Kelley School of
@@ -73,8 +64,7 @@
         </div>
       </section>
 
-      <!-- SECTION 02: WORK -->
-      <section id="work" class="content-section">
+      <section id="work">
         <div class="section-header">
           <h2>SELECTED WORK</h2>
         </div>
@@ -84,7 +74,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2026</span>
-              <span class="project-type">NATIVE / STATE MACHINES</span>
+              <span>NATIVE / STATE MACHINES</span>
             </div>
             <div class="project-main">
               <h3>PYRAMID PUSH</h3>
@@ -92,7 +82,7 @@
                 Cross-platform fitness app on iOS App Store and web.
                 XState state machines manage workout flows, rest timers, and rep counting.
               </p>
-              <div class="action-group">
+              <div>
                 <a href="https://pyramidpush.com" class="action-link">LAUNCH WEB{% include "arrow.html" %}</a>
                 <a href="https://apps.apple.com/app/pyramid-push/id6757277465" class="action-link">APP STORE{% include "arrow.html" %}</a>
               </div>
@@ -103,7 +93,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2025</span>
-              <span class="project-type">API / REALTIME</span>
+              <span>API / REALTIME</span>
             </div>
             <div class="project-main">
               <h3>SUNBURN TIMER</h3>
@@ -119,7 +109,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2024</span>
-              <span class="project-type">FULL-STACK / AI</span>
+              <span>FULL-STACK / AI</span>
             </div>
             <div class="project-main">
               <h3>HSABASE</h3>
@@ -136,7 +126,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2022</span>
-              <span class="project-type">PERSONAL / ENDURANCE</span>
+              <span>PERSONAL / ENDURANCE</span>
             </div>
             <div class="project-main">
               <h3>IRONMAN WISCONSIN</h3>
@@ -152,7 +142,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2022</span>
-              <span class="project-type">FULL-STACK / CACHING</span>
+              <span>FULL-STACK / CACHING</span>
             </div>
             <div class="project-main">
               <h3>HACKER NEWS READER</h3>
@@ -168,7 +158,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2021</span>
-              <span class="project-type">OPEN SOURCE / SECURITY</span>
+              <span>OPEN SOURCE / SECURITY</span>
             </div>
             <div class="project-main">
               <h3>REMIX AUTH STARTER</h3>
@@ -184,7 +174,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2020</span>
-              <span class="project-type">SAAS / SERVERLESS</span>
+              <span>SAAS / SERVERLESS</span>
             </div>
             <div class="project-main">
               <h3>MOMENT JOURNAL</h3>
@@ -200,7 +190,7 @@
           <article class="project-row">
             <div class="project-meta">
               <span class="project-year">2015</span>
-              <span class="project-type">ECOMMERCE / LEGACY</span>
+              <span>ECOMMERCE / LEGACY</span>
             </div>
             <div class="project-main">
               <h3>BIVY</h3>
@@ -215,30 +205,12 @@
         </div>
       </section>
 
-      <!-- SECTION 03: ARTICLES -->
-      <section id="articles" class="content-section">
+      <section id="articles">
         <div class="section-header">
           <h2>ARTICLES</h2>
         </div>
 
-        <div class="project-feed">
-          {%- for post in collections.post reversed -%}
-          <!-- Where AI Value Accumulates -->
-          <article class="project-row">
-            <div class="project-meta">
-              <span class="project-year">{{ post.date | date: "%Y" }}</span>
-              <span class="project-type">{{ post.data.category }}</span>
-            </div>
-            <div class="project-main">
-              <h3>{{ post.data.title }}</h3>
-              <p>
-                {{ post.data.description }}
-              </p>
-              <a href="{{ post.url }}" class="action-link">READ ARTICLE{% include "arrow.html" %}</a>
-            </div>
-          </article>
-          {%- endfor -%}
-        </div>
+        {% include "article-list.html", heading: "h3" %}
       </section>
     </main>
   </div>
