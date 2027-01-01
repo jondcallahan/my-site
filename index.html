@@ -5,13 +5,6 @@
   {% assign socialTitle = "Jon Callahan" %}
   {% assign description = "Jon Callahan is a full-stack AI engineer at Intuit in Chicago. Explore his software projects and writing on AI and web development." %}
   {% include "head.html" %}
-  {% if isProduction %}
-  <script data-goatcounter="https://joncallahan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  {% endif %}
 </head>
 
 <body>
@@ -24,24 +17,20 @@
         </div>
         <div class="text-block">
           <p>
-            After an early interest in investing, I received degrees in Finance
-            and Entrepreneurship from Indiana University's Kelley School of
-            Business. While there, I took a gap year and lived in the wilderness
-            of Baja California with <a href="https://nols.edu" target="_blank">NOLS</a>
-            and later taught myself to code.
+            I studied Finance and Entrepreneurship at Indiana University's Kelley
+            School of Business, took a gap year in the Baja California wilderness
+            with <a href="https://nols.edu" target="_blank" rel="noopener noreferrer">NOLS</a>,
+            and taught myself to code. After graduating, I spent 7 years in the
+            San Francisco Bay Area working in tech, exploring the trails, and
+            tasting my way through Northern California's wine regions.
           </p>
           <p>
-            After graduating, I spent 7 years in the San Francisco Bay Area
-            steeped in the tech industry, hiking, biking, and running the
-            local trails, and tasting my way through the myriad wine regions of
-            Northern California.
-          </p>
-          <p>
-            I now work remotely from Chicago for
-            <a href="https://www.intuit.com" target="_blank">Intuit</a> building
-            AI-powered products to help small business owners
-            <a href="https://www.quickbooks.intuit.com/invoicing/" target="_blank">get paid</a>.
-            In my free time, you may find me training for triathlons,
+            Now I work remotely from Chicago for
+            <a href="https://www.intuit.com" target="_blank" rel="noopener noreferrer">Intuit</a>,
+            building AI-powered products that help small business owners
+            <a href="https://www.quickbooks.intuit.com/invoicing/" target="_blank" rel="noopener noreferrer">get paid</a>.
+            Outside of work, you'll find me training for triathlons (including
+            <a href="/images/ironman_wi_2022.jpg" target="_blank" rel="noopener noreferrer">Ironman Wisconsin</a>),
             barbecuing, or hacking on my latest project.
           </p>
         </div>
@@ -124,22 +113,6 @@
             </div>
           </article>
 
-          <!-- Ironman Wisconsin -->
-          <article class="project-row">
-            <div class="project-meta">
-              <span class="project-year">2022</span>
-              <span>PERSONAL / ENDURANCE</span>
-            </div>
-            <div class="project-main">
-              <h3>IRONMAN WISCONSIN</h3>
-              <p>
-                Completed my first Ironman triathlon (140.6 miles) in Madison, WI.
-                Cold, rainy, and windy—finished with a smile.
-              </p>
-              <a href="images/ironman_wi_2022.jpg" class="action-link" target="_blank">VIEW PHOTO{% include "arrow.html" %}</a>
-            </div>
-          </article>
-
           <!-- Hacker News -->
           <article class="project-row">
             <div class="project-meta">
@@ -187,23 +160,6 @@
               <a href="https://mymomentjournal.com" class="action-link">VISIT SITE{% include "arrow.html" %}</a>
             </div>
           </article>
-
-          <!-- Bivy -->
-          <article class="project-row">
-            <div class="project-meta">
-              <span class="project-year">2015</span>
-              <span>ECOMMERCE / LEGACY</span>
-            </div>
-            <div class="project-main">
-              <h3>BIVY</h3>
-              <p>
-                Camping gear rental platform. Custom ecommerce engine built with Sails.js
-                and Express (Node.js). My first full-stack deployment.
-              </p>
-              <a href="https://bivy.io" class="action-link">ARCHIVED{% include "arrow.html" %}</a>
-            </div>
-          </article>
-
         </div>
       </section>
 
